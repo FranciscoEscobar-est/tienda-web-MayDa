@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Paleta MayDa: Borravino, Blanco cálido y Marrón claro */
+  --color-borravino-50: #f8eff2;
+  --color-borravino-100: #eedae0;
+  --color-borravino-200: #dfb5c2;
+  --color-borravino-300: #c8849a;
+  --color-borravino-400: #ad5671;
+  --color-borravino-500: #8e2e4a;
+  --color-borravino-600: #77213a;
+  --color-borravino-700: #63192f;
+  --color-borravino-800: #4c1224;
+  --color-borravino-900: #360c19;
+
+  --color-kraft-50: #faf7f2;
+  --color-kraft-100: #f3ece1;
+  --color-kraft-200: #e7d9c5;
+  --color-kraft-300: #d6c0a2;
+  --color-kraft-400: #c2a27a;
+  --color-kraft-500: #a88358;
+  --color-kraft-600: #8b6843;
+  --color-kraft-700: #6e5032;
+  --color-kraft-800: #523b25;
+
+  --color-ink: #2c1f1a;
+  --color-ink-muted: #6b584e;
+  --color-surface: #ffffff;
+  --color-canvas: #faf7f2;
+
+  --font-sans: var(--font-plus-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-display: var(--font-fraunces), "Fraunces", Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Sutil scrollbar oculta para los filtros horizontales en móvil */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes drawerIn {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes sheetUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up {
+  animation: slideUp 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-drawer-in {
+  animation: drawerIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-sheet-up {
+  animation: sheetUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (min-width: 640px) {
+  .sm\:animate-drawer-in {
+    animation: drawerIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+}
