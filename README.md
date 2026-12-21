@@ -28,8 +28,29 @@ Aplicación web full-stack para **MayDa** (productos regionales del Norte Argent
      NEXT_PUBLIC_WHATSAPP_NUMBER=549387XXXXXXX
      NEXT_PUBLIC_STORE_NAME=MayDa
      ```
+   - Los valores los encontrás en Supabase → **Settings → API** (usá la clave **anon / publishable**, nunca la `service_role`).
+   - ⚠️ Si creás o modificás `.env.local` con el servidor corriendo, **reiniciá `npm run dev`**: Next.js solo lee las variables al arrancar.
 
-4. **Ejecutar en desarrollo:**
+4. **Verificar la conexión (solución de problemas):**
+   ```bash
+   npm run check:supabase
+   ```
+   Este script diagnostica paso a paso:
+   - Que `.env.local` exista y no tenga los valores de ejemplo.
+   - Que la URL del proyecto sea válida y responda.
+   - Que las tablas `productos` y `categorias` existan (si da 404, falta ejecutar `schema.sql`).
+   - Opcional: si agregás `AUTH_TEST_EMAIL` y `AUTH_TEST_PASSWORD` a `.env.local`, inicia sesión y prueba un `INSERT` real en `productos` (y lo borra). Si devuelve 403, las políticas RLS no están aplicadas → volvé a ejecutar `supabase/schema.sql`.
+
+   **Causas más comunes de "no puedo agregar productos":**
+   | Síntoma | Causa | Solución |
+   |---|---|---|
+   | Pantalla "Conectá Supabase..." | Faltan o son de ejemplo las variables de `.env.local` | Completar valores reales y reiniciar `npm run dev` |
+   | Error `relation "productos" does not exist` / 404 | No se ejecutó el SQL | Pegar `supabase/schema.sql` en **SQL Editor → Run** |
+   | Error `new row violates row-level security policy` / 403 | RLS sin policies de INSERT, o no estás logueado | Ejecutar el schema completo e iniciar sesión en `/admin/login` con un usuario creado en **Authentication → Users** |
+   | Login no funciona | Usuario inexistente o "sign up" activo | Crear el usuario manualmente y desactivar **Allow new users to sign up** |
+   | Imagen no sube | Bucket/policies de Storage faltantes | El schema crea el bucket `productos`; reejecutarlo si fue borrado |
+
+5. **Ejecutar en desarrollo:**
    ```bash
    npm run dev
    ```
